@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدير الحسابات</title>
+    <!-- تضمين مكتبة Tailwind CSS للتصميم العصري -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تضمين أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0f172a; /* خلفية داكنة عصرية */
+            color: #f8fafc;
+        }
+        /* تحسين مظهر شريط التمرير للسجل */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+        /* تأثيرات الانتقال بين الصفحات */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تأثيرات الحركة في الغطاء العلوي والأيقونات */
+        @keyframes floatMoney {
+            0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.2)); }
+            50% { transform: translateY(-6px) scale(1.05); filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.6)); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.2); opacity: 0.35; }
+        }
+        @keyframes drift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(40px, -20px) rotate(180deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+        .animate-finance-icon {
+            animation: floatMoney 3s ease-in-out infinite;
+        }
+        .animate-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        .animate-bg-drift {
+            animation: drift 20s linear infinite;
+        }
+        
+        /* نمط للشبكة الهندسية داخل الصورة العلوية */
+        .grid-bg {
+            background-image: linear-gradient(rgba(51, 65, 85, 0.15) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(51, 65, 85, 0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="p-0 md:p-0 pb-24">
+
+    <!-- ========================================== -->
+    <!-- الصورة الكاملة (الخلفية العلوية الممتدة / Hero Banner) -->
+    <!-- ========================================== -->
+    <div class="w-full h-56 md:h-72 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 relative overflow-hidden border-b border-slate-800 flex items-center mb-8">
+        <!-- طبقة التأثير الهندسي للشبكة المالية -->
+        <div class="absolute inset-0 grid-bg"></div>
+        
+        <!-- فقاعات ضوئية متحركة لإعطاء عمق جمالي متناسق مع النمط الليلي -->
+        <div class="absolute -top-12 -left-12 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl animate-bg-drift"></div>
+        <div class="absolute bottom-4 right-1/4 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-bg-drift" style="animation-duration: 25s; animation-direction: reverse;"></div>
+
+        <!-- تدرج أسود خفيف في الأسفل ليتحول بسلاسة إلى جسم الصفحة الرئيسي -->
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/30"></div>
+
+        <!-- محتوى واجهة العرض داخل البانر السفلي (العنوان والشعار مع الزجاج الضبابي) -->
+        <div class="max-w-6xl mx-auto w-full px-4 md:px-8 relative z-10 flex flex-col md:flex-row md:justify-between md:items-center gap-6">
+            <div class="flex items-center gap-5 bg-slate-900/40 backdrop-blur-md p-5 rounded-2xl border border-slate-700/50 shadow-2xl">
+                <!-- أيقونة التميز المالي المتحركة داخل الصندوق -->
+                <div class="relative w-16 h-16 bg-gradient-to-tr from-slate-850 to-slate-700 rounded-xl flex items-center justify-center border border-slate-600 shadow-inner">
+                    <div class="absolute inset-0 bg-emerald-500 rounded-xl animate-glow blur-sm"></div>
+                    <div class="animate-finance-icon text-3xl text-emerald-400 relative z-10">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <i class="fa-solid fa-arrow-up-right-dots absolute -top-1 -right-2 text-amber-400 text-xs"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold text-white tracking-wide drop-shadow-md">مدير الحسابات</h1>
+                    <p class="text-emerald-400 font-medium text-xs md:text-sm mt-1 flex items-center gap-1.5">
+                        <span class="inline-block w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span>
+                        النظام الذكي لإدارة الأموال والميزانية بالجنيه السوداني
+                    </p>
+                </div>
+            </div>
+            
+            <!-- ويدجت التاريخ والوقت المحدث تلقائياً -->
+            <div class="bg-slate-900/60 backdrop-blur-md px-5 py-3 rounded-xl border border-slate-700/50 text-slate-300 text-sm w-fit shadow-md flex items-center gap-3">
+                <div class="flex items-center gap-1.5 border-l border-slate-700 pl-3">
+                    <i class="fa-regular fa-calendar-days text-emerald-400"></i>
+                    <span id="current-date" class="font-medium"></span>
+                </div>
+                <div class="flex items-center gap-1.5 min-w-[85px]">
+                    <i class="fa-regular fa-clock text-amber-400 animate-pulse"></i>
+                    <span id="current-time" class="font-bold text-emerald-400 tracking-wider" dir="ltr"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- حاوية محتوى التطبيق الرئيسي (البطاقات والصفحات) -->
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+
+        <!-- لوحة عرض الإحصائيات (البطاقات) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- بطاقة الرصيد الإجمالي -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-2xl shadow-xl border border-slate-700 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 text-slate-700 opacity-20 text-7xl"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3 class="text-slate-400 text-sm md:text-base font-medium">الصافي / الرصيد الحالي</h3>
+                <p id="total-balance" class="text-2xl md:text-3xl font-bold mt-2 text-blue-400">0.00 ج.س</p>
+            </div>
+
+            <!-- بطاقة الإيرادات -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-2xl shadow-xl border border-slate-700 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 text-emerald-900 opacity-20 text-7xl"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                <h3 class="text-slate-400 text-sm md:text-base font-medium">إجمالي الإيرادات</h3>
+                <p id="total-income" class="text-2xl md:text-3xl font-bold mt-2 text-emerald-400">0.00 ج.س</p>
+            </div>
+
+            <!-- بطاقة المصروفات -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-2xl shadow-xl border border-slate-700 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 text-rose-900 opacity-20 text-7xl"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                <h3 class="text-slate-400 text-sm md:text-base font-medium">إجمالي المصروفات</h3>
+                <p id="total-expense" class="text-2xl md:text-3xl font-bold mt-2 text-rose-400">0.00 ج.س</p>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 1. الصفحة الرئيسية (إدخال المعاملات ونظرة سريعة) -->
+        <!-- ========================================== -->
+        <div id="home-page" class="page active">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- نموذج إضافة معاملة جديدة -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 h-fit">
+                    <h2 class="text-xl font-bold mb-4 text-slate-200 border-b border-slate-700 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle text-emerald-400"></i>إضافة معاملة جديدة
+                    </h2>
+                    <form id="transaction-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-1">البيان / الوصف</label>
+                            <input type="text" id="description" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition" placeholder="مثال: المرتب، مصاريف المدارس، خضار...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-1">المبلغ (ج.س)</label>
+                            <input type="number" step="0.01" id="amount" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition" placeholder="0.00">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-1">نوع المعاملة</label>
+                            <select id="type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition">
+                                <option value="income" class="text-emerald-400">إيراد (+)</option>
+                                <option value="expense" class="text-rose-400">مصروف (-)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold py-3 rounded-xl transition duration-200 shadow-lg shadow-emerald-500/20 mt-2">
+                            إضافة إلى الحسابات
+                        </button>
+                    </form>
+                </div>
+
+                <!-- نظرة سريعة على آخر 3 معاملات -->
+                <div class="lg:col-span-2 bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700">
+                    <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+                        <h2 class="text-xl font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-400"></i>آخر العمليات المضافة
+                        </h2>
+                        <button onclick="navigateTo('history')" class="text-sm text-emerald-400 hover:underline">عرض الكل <i class="fa-solid fa-arrow-left text-xs mr-1"></i></button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="text-slate-400 border-b border-slate-700 text-sm">
+                                    <th class="pb-3 font-semibold">التاريخ والوقت</th>
+                                    <th class="pb-3 font-semibold">البيان</th>
+                                    <th class="pb-3 font-semibold">النوع</th>
+                                    <th class="pb-3 font-semibold">المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-transaction-list" class="divide-y divide-slate-700/50">
+                                <!-- تظهر هنا آخر 3 عمليات مضافة فقط -->
+                            </tbody>
+                        </table>
+                        <div id="recent-empty-state" class="text-center py-12 text-slate-500">
+                            <i class="fa-solid fa-receipt text-4xl mb-2 block"></i>
+                            لا توجد أي معاملات مسجلة حالياً.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 2. صفحة سجل المعاملات الكامل -->
+        <!-- ========================================== -->
+        <div id="history-page" class="page">
+            <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 w-full">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-slate-700 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-history text-blue-400"></i>دفتر الحسابات والسجل الكامل
+                        </h2>
+                        <p class="text-slate-400 text-xs mt-1">تتبع وحذف جميع معاملاتك المالية المخزنة هنا</p>
+                    </div>
+                    <button id="clear-all" class="bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white transition px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-trash-can"></i>مسح السجل بالكامل
+                    </button>
+                </div>
+
+                <!-- جدول مخصص ومستجيب للهواتف للسجل الكامل -->
+                <div class="overflow-x-auto max-h-[500px] custom-scrollbar">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="text-slate-400 border-b border-slate-700 text-sm">
+                                <th class="pb-3 font-semibold">التاريخ والوقت</th>
+                                <th class="pb-3 font-semibold">البيان</th>
+                                <th class="pb-3 font-semibold">النوع</th>
+                                <th class="pb-3 font-semibold">المبلغ</th>
+                                <th class="pb-3 font-semibold text-center">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-transaction-list" class="divide-y divide-slate-700/50">
+                            <!-- سيتم إضافة كافة المعاملات هنا بواسطة الجافاسكريبت -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="full-empty-state" class="text-center py-12 text-slate-500">
+                        <i class="fa-solid fa-receipt text-4xl mb-2 block"></i>
+                        دفتر المعاملات فارغ تماماً.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- شريط التنقل السفلي الذكي (Mobile & Desktop) -->
+    <!-- ========================================== -->
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900/90 backdrop-blur-md border-t border-slate-800 p-3 flex justify-around items-center z-50 md:max-w-md md:mx-auto md:bottom-6 md:rounded-2xl md:border shadow-2xl">
+        <button onclick="navigateTo('home')" id="nav-home" class="flex flex-col items-center gap-1 text-emerald-400 transition-colors duration-200">
+            <i class="fa-solid fa-house text-xl"></i>
+            <span class="text-xs font-medium">الرئيسية</span>
+        </button>
+        <button onclick="navigateTo('history')" id="nav-history" class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors duration-200">
+            <i class="fa-solid fa-clock-rotate-left text-xl"></i>
+            <span class="text-xs font-medium">السجل الكامل</span>
+        </button>
+    </div>
+
+
+    <!-- كود التشغيل والبرمجة الذكية (JavaScript) -->
+    <script>
+        // دالة تحديث التاريخ والوقت الحالي بشكل حي ومستمر
+        function updateDateTimeLive() {
+            const now = new Date();
+            
+            // خيارات تنسيق التاريخ
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = now.toLocaleDateString('ar-SD', dateOptions);
+            
+            // خيارات تنسيق الوقت الرقمي الثنائي (ساعة:دقيقة:ثانية) مع تحديد صباحاً/مساءً
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            document.getElementById('current-time').innerText = now.toLocaleTimeString('ar-SD', timeOptions);
+        }
+
+        // تشغيل التحديث فوراً عند تحميل الصفحة، ثم تكراره كل ثانية (1000 ملي ثانية)
+        updateDateTimeLive();
+        setInterval(updateDateTimeLive, 1000);
+
+        // نظام التنقل الفوري بين الصفحات بدون تحميل
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('nav-home').className = "flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors";
+            document.getElementById('nav-history').className = "flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition-colors";
+
+            if(pageId === 'home') {
+                document.getElementById('home-page').classList.add('active');
+                document.getElementById('nav-home').className = "flex flex-col items-center gap-1 text-emerald-400 font-semibold";
+            } else if(pageId === 'history') {
+                document.getElementById('history-page').classList.add('active');
+                document.getElementById('nav-history').className = "flex flex-col items-center gap-1 text-emerald-400 font-semibold";
+            }
+        }
+
+        // العناصر المحددة من الصفحة
+        const form = document.getElementById('transaction-form');
+        const descriptionInput = document.getElementById('description');
+        const amountInput = document.getElementById('amount');
+        const typeInput = document.getElementById('type');
+        
+        const recentTransactionList = document.getElementById('recent-transaction-list');
+        const fullTransactionList = document.getElementById('full-transaction-list');
+        
+        const recentEmptyState = document.getElementById('recent-empty-state');
+        const fullEmptyState = document.getElementById('full-empty-state');
+        const clearAllBtn = document.getElementById('clear-all');
+
+        // بطاقات الإحصائيات
+        const totalBalanceEl = document.getElementById('total-balance');
+        const totalIncomeEl = document.getElementById('total-income');
+        const totalExpenseEl = document.getElementById('total-expense');
+
+        // جلب البيانات المخزنة مسبقاً في المتصفح
+        let transactions = JSON.parse(localStorage.getItem('transactions_manager_v3_sdg')) || [];
+
+        // تنسيق الأرقام للعملة السودانية
+        function formatMoney(amount) {
+            return Number(amount).toLocaleString('ar-SD', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ج.س';
+        }
+
+        // تحديث الحسابات والواجهة لكلا الصفحتين
+        function updateDOM() {
+            recentTransactionList.innerHTML = '';
+            fullTransactionList.innerHTML = '';
+            
+            const sortedTransactions = [...transactions].reverse();
+
+            if (transactions.length === 0) {
+                recentEmptyState.style.display = 'block';
+                fullEmptyState.style.display = 'block';
+            } else {
+                recentEmptyState.style.display = 'none';
+                fullEmptyState.style.display = 'none';
+                
+                sortedTransactions.forEach((transaction, index) => {
+                    const isIncome = transaction.type === 'income';
+                    
+                    const fullRow = document.createElement('tr');
+                    fullRow.className = "hover:bg-slate-700/30 transition text-sm";
+                    fullRow.innerHTML = `
+                        <td class="py-3.5 text-slate-400 text-xs">${transaction.datetime}</td>
+                        <td class="py-3.5 font-medium text-slate-200">${transaction.description}</td>
+                        <td class="py-3.5">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${isIncome ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}">
+                                ${isIncome ? 'إيراد' : 'مصروف'}
+                            </span>
+                        </td>
+                        <td class="py-3.5 font-bold ${isIncome ? 'text-emerald-400' : 'text-rose-400'}" dir="ltr">
+                            ${isIncome ? '+' : '-'}${formatMoney(transaction.amount)}
+                        </td>
+                        <td class="py-3.5 text-center">
+                            <button onclick="deleteTransaction(${transaction.id})" class="text-slate-500 hover:text-rose-400 transition p-1" title="حذف">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </td>
+                    `;
+                    fullTransactionList.appendChild(fullRow);
+
+                    if(index < 3) {
+                        const recentRow = document.createElement('tr');
+                        recentRow.className = "hover:bg-slate-700/30 transition text-sm";
+                        recentRow.innerHTML = `
+                            <td class="py-3.5 text-slate-400 text-xs">${transaction.datetime}</td>
+                            <td class="py-3.5 font-medium text-slate-200">${transaction.description}</td>
+                            <td class="py-3.5">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${isIncome ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}">
+                                    ${isIncome ? 'إيراد' : 'مصروف'}
+                                </span>
+                            </td>
+                            <td class="py-3.5 font-bold ${isIncome ? 'text-emerald-400' : 'text-rose-400'}" dir="ltr">
+                                ${isIncome ? '+' : '-'}${formatMoney(transaction.amount)}
+                            </td>
+                        `;
+                        recentTransactionList.appendChild(recentRow);
+                    }
+                });
+            }
+
+            updateTotals();
+            localStorage.setItem('transactions_manager_v3_sdg', JSON.stringify(transactions));
+        }
+
+        // حساب الإجماليات واختيار الألوان المناسبة للرصيد الصافي
+        function updateTotals() {
+            const income = transactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + Number(t.amount), 0);
+
+            const expense = transactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + Number(t.amount), 0);
+
+            const balance = income - expense;
+
+            totalIncomeEl.innerText = formatMoney(income);
+            totalExpenseEl.innerText = formatMoney(expense);
+            totalBalanceEl.innerText = formatMoney(balance);
+            
+            if (balance >= 0) {
+                totalBalanceEl.className = "text-2xl md:text-3xl font-bold mt-2 text-emerald-400";
+            } else {
+                totalBalanceEl.className = "text-2xl md:text-3xl font-bold mt-2 text-rose-400";
+            }
+        }
+
+        // إضافة معاملة جديدة
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const now = new Date();
+            const dateFormatted = now.toLocaleDateString('ar-SD', { month: 'numeric', day: 'numeric' });
+            const timeFormatted = now.toLocaleTimeString('ar-SD', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const currentDateTimeString = `${dateFormatted} | ${timeFormatted}`;
+
+            const transaction = {
+                id: Date.now(),
+                description: descriptionInput.value,
+                amount: amountInput.value,
+                type: typeInput.value,
+                datetime: currentDateTimeString
+            };
+
+            transactions.push(transaction);
+            updateDOM();
+
+            descriptionInput.value = '';
+            amountInput.value = '';
+            descriptionInput.focus();
+        });
+
+        // حذف معاملة واحدة
+        window.deleteTransaction = function(id) {
+            transactions = transactions.filter(t => t.id !== id);
+            updateDOM();
+        }
+
+        // مسح السجل بالكامل
+        clearAllBtn.addEventListener('click', () => {
+            if(confirm('هل أنت متأكد من رغبتك في مسح سجل الحسابات بالكامل؟')) {
+                transactions = [];
+                updateDOM();
+            }
+        });
+
+        // التشغيل المبدئي
+        updateDOM();
+    </script>
+</body>
+</html>
